@@ -989,7 +989,7 @@ function styleTags(it){
   var nt = normText((it.nt || '') + ' ' + (it.ne || ''));
   function has(list){ for (var i=0;i<list.length;i++){ if (nt.indexOf(list[i]) !== -1) return true; } return false; }
   var tags = [];
-  if (has(['miel','honey','caramelo','caramel','malvavisco','marshmallow','praline','cacao','cocoa','cafe','coffee','coco','coconut','chocolate','pistache','pistachio','azucar','sugar']) || (has(['vainilla','vanilla']) && nt.indexOf('tonka') !== -1)) tags.push('dulce amanerado sweet');
+  if (has(['miel','honey','caramelo','caramel','malvavisco','marshmallow','praline','cacao','cocoa','cafe','coffee','coco','coconut','chocolate','pistache','pistachio','azucar','sugar']) || (has(['vainilla','vanilla']) && nt.indexOf('tonka') !== -1)) tags.push('dulce sweet');
   if (has(['bergamota','bergamot','limon','lemon','toronja','grapefruit','mandarina','menta','mint','lima','lime','naranja','orange','neroli','azahar'])) tags.push('fresco citrico fresh');
   if (has(['cedro','cedar','sandalo','sandalwood','vetiver','cuero','leather','madera','wood','roble','oak','oud','pachuli','patchouli'])) tags.push('amaderado woody');
   if (has(['rosa','rose','jazmin','jasmine','flor','flower','peonia','peony','lirio','lily','orquidea','orchid','gardenia','nardo','tuberose','violeta','violet','iris'])) tags.push('floral');
