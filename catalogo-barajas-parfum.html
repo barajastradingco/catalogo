@@ -985,6 +985,17 @@ function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
 /* Buscador: insensible a acentos y con alias (YSL = Yves Saint Laurent, D&G = Dolce & Gabbana, JPG = Jean Paul Gaultier, MJ, JC, CK; 'and' = &, 'queen'/'reina' = los Q de Dolce & Gabbana) */
 var MAKER_ALIASES = {'ysl':'yves saint laurent','d&g':'dolce & gabbana','dg':'dolce & gabbana','jpg':'jean paul gaultier','mj':'marc jacobs','jc':'jimmy choo','ck':'calvin klein','and':'&','queen':'q eau de parfum','reina':'q eau de parfum'};
 function normText(s){ return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/['\u2019\-]/g,' ').replace(/\s+/g,' '); }
+function styleTags(it){
+  var nt = normText((it.nt || '') + ' ' + (it.ne || ''));
+  function has(list){ for (var i=0;i<list.length;i++){ if (nt.indexOf(list[i]) !== -1) return true; } return false; }
+  var tags = [];
+  if (has(['miel','honey','caramelo','caramel','malvavisco','marshmallow','praline','cacao','cocoa','cafe','coffee','coco','coconut','chocolate','pistache','pistachio','azucar','sugar']) || (has(['vainilla','vanilla']) && nt.indexOf('tonka') !== -1)) tags.push('dulce amanerado sweet');
+  if (has(['bergamota','bergamot','limon','lemon','toronja','grapefruit','mandarina','menta','mint','lima','lime','naranja','orange','neroli','azahar'])) tags.push('fresco citrico fresh');
+  if (has(['cedro','cedar','sandalo','sandalwood','vetiver','cuero','leather','madera','wood','roble','oak','oud','pachuli','patchouli'])) tags.push('amaderado woody');
+  if (has(['rosa','rose','jazmin','jasmine','flor','flower','peonia','peony','lirio','lily','orquidea','orchid','gardenia','nardo','tuberose','violeta','violet','iris'])) tags.push('floral');
+  if (has(['manzana','apple','pera','pear','pina','pineapple','durazno','peach','cereza','cherry','frambuesa','raspberry','fresa','strawberry','grosella','ciruela','plum','mango'])) tags.push('frutal fruity');
+  return tags.join(' ');
+}
 function matchQuery(hay, q){
   var h = normText(hay);
   var hCompact = h.replace(/[^a-z0-9&]/g,'');
@@ -1025,7 +1036,7 @@ function renderSealed(){
     if (!q && !usoPass('s' + i)) continue;
     var size = (lang === 'en' ? it.sze : it.sz);
     var dname = (lang === 'en' && it.nEn) ? it.nEn : it.n;
-    var hay = (it.b + ' ' + it.n + ' ' + (it.nEn || '') + ' ' + it.sz + ' ' + it.sze + ' ' + (it.nt || '') + ' ' + (it.ne || '')).toLowerCase();
+    var hay = (it.b + ' ' + it.n + ' ' + (it.nEn || '') + ' ' + it.sz + ' ' + it.sze + ' ' + (it.nt || '') + ' ' + (it.ne || '') + ' ' + styleTags(it)).toLowerCase();
     if (q && !matchQuery(hay, q)) continue;
     shown++;
     html += '<article class="card sealed-card">'
@@ -1062,7 +1073,7 @@ function render(){
     if (!q && filter !== 'todos' && filter !== 'botellas' && it.c !== filter) continue;
     if (!q && !usoPass('d' + i)) continue;
     var notes = (lang === 'en' ? it.ne : it.nt);
-    var hay = (it.b + ' ' + it.n + ' ' + it.nt + ' ' + it.ne).toLowerCase();
+    var hay = (it.b + ' ' + it.n + ' ' + it.nt + ' ' + it.ne + ' ' + styleTags(it)).toLowerCase();
     if (q && !matchQuery(hay, q)) continue;
     shown++;
     html += '<article class="card">'
