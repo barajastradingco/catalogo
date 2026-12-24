@@ -327,7 +327,7 @@
     <div class="cart-sum"><div class="n" id="cart-total-bar">$0</div><div class="l" id="cart-count-bar">0 artículos</div></div>
     <button type="button" class="cart-btn" id="cart-view-btn">Ver lista</button>
     <button type="button" class="cart-btn" id="cart-clear-btn">Vaciar</button>
-    <a class="cart-btn gold" id="cart-wa-btn" target="_blank" rel="noopener" href="#" style="text-decoration:none;display:flex;align-items:center">Pedir por WhatsApp</a>
+    <a class="cart-btn gold" id="cart-wa-btn" target="_top" rel="noopener" href="#" style="text-decoration:none;display:flex;align-items:center">Pedir por WhatsApp</a>
   </div>
 </div>
 
@@ -338,7 +338,7 @@
     <div class="cart-total"><span id="cart-total-label">Total</span><b id="cart-total-panel">$0</b></div>
     <div class="cart-actions">
       <button type="button" class="cart-btn" id="cart-clear-btn2">Vaciar</button>
-      <a class="cart-btn gold" id="cart-wa-btn2" target="_blank" rel="noopener" href="#">Pedir por WhatsApp</a>
+      <a class="cart-btn gold" id="cart-wa-btn2" target="_top" rel="noopener" href="#">Pedir por WhatsApp</a>
     </div>
   </div>
 </div>
@@ -1051,7 +1051,7 @@ function renderSealed(){
       + '<button type="button" class="view-link" data-detail="s' + i + '">' + esc(s.viewDetails) + '</button>'
       + '<div class="prices single"><div class="price"><span class="ml">' + esc(s.priceLabel) + '</span><span class="amt">$' + it.price + '</span></div></div>'
       + '<button type="button" class="add-btn single" data-add-sealed="' + i + '"><span class="plus">' + esc(s.addBtn) + '</span><span class="amt">$' + it.price + '</span></button>'
-      + '<a class="order" target="_blank" rel="noopener" href="' + waSealedLink(it) + '">'
+      + '<a class="order" target="_top" rel="noopener" href="' + waSealedLink(it) + '">'
       + WA_SVG
       + esc(s.orderBtn) + '</a></div></article>';
   }
@@ -1090,7 +1090,8 @@ function render(){
       + '<button type="button" class="add-btn" data-add="' + i + '" data-size="10"><span class="ml">10 ml</span><span class="amt">$' + it.p10 + '</span><span class="plus">' + esc(s.addBtn) + '</span></button>'
       + '<button type="button" class="add-btn" data-add="' + i + '" data-size="5"><span class="ml">5 ml</span><span class="amt">$' + it.p5 + '</span><span class="plus">' + esc(s.addBtn) + '</span></button>'
       + '<button type="button" class="add-btn" data-add="' + i + '" data-size="3"><span class="ml">3 ml</span><span class="amt">$' + p3For(it) + '</span><span class="plus">' + esc(s.addBtn) + '</span></button>'
-      + '</div></div></article>';
+      + '</div>'
+      + '<a class="order" target="_top" href="' + waLink(it) + '">' + WA_SVG + esc(s.orderBtn) + '</a></div></article>';
   }
   var sealedShown = renderSealed();
   var usoSuffix = usoFilter ? ' · ' + (usoFilter === 'dia' ? s.usoDiaSuffix : s.usoNocheSuffix) : '';
@@ -1231,13 +1232,14 @@ function renderDetail(){
       + '<button type="button" class="add-btn" data-add="' + idx + '" data-size="10"><span class="ml">10 ml</span><span class="amt">$' + it.p10 + '</span><span class="plus">' + esc(s.addBtn) + '</span></button>'
       + '<button type="button" class="add-btn" data-add="' + idx + '" data-size="5"><span class="ml">5 ml</span><span class="amt">$' + it.p5 + '</span><span class="plus">' + esc(s.addBtn) + '</span></button>'
       + '<button type="button" class="add-btn" data-add="' + idx + '" data-size="3"><span class="ml">3 ml</span><span class="amt">$' + p3For(it) + '</span><span class="plus">' + esc(s.addBtn) + '</span></button>'
-      + '</div>';
+      + '</div>'
+      + '<a class="order" target="_top" href="' + waLink(it) + '">' + WA_SVG + esc(s.orderBtn) + '</a>';
   } else {
     var size = (lang === 'en' ? it.sze : it.sz);
     html += '<div class="size-line"><b>' + esc(s.sizeLabel) + '</b>' + esc(size) + '</div>'
       + '<div class="prices single"><div class="price"><span class="ml">' + esc(s.priceLabel) + '</span><span class="amt">$' + it.price + '</span></div></div>'
       + '<button type="button" class="add-btn single" data-add-sealed="' + idx + '"><span class="plus">' + esc(s.addBtn) + '</span><span class="amt">$' + it.price + '</span></button>'
-      + '<a class="order" target="_blank" rel="noopener" href="' + waSealedLink(it) + '">'
+      + '<a class="order" target="_top" rel="noopener" href="' + waSealedLink(it) + '">'
       + WA_SVG
       + esc(s.orderBtn) + '</a>';
   }
