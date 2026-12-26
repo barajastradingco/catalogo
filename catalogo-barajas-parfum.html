@@ -217,6 +217,15 @@
   .d-none{text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:10px;padding:1.1rem 1rem;line-height:1.6;margin-top:1.6rem}
   @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 </style>
+
+<style>
+/* v20261226-4: barra de busqueda fija y delgada + zoom */
+.toolbar{position:relative}
+.search{position:sticky;top:0;z-index:30;background:rgba(10,9,8,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:.55rem 1rem;border-bottom:1px solid var(--line-soft)}
+#zoomctl{position:fixed;right:.7rem;bottom:6.4rem;z-index:55;display:flex;flex-direction:column;gap:.45rem}
+#zoomctl button{width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);background:rgba(14,12,9,.92);color:var(--gold);font-size:1.5rem;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.45)}
+#zoomctl button:active{background:var(--gold);color:#14100a}
+</style>
 </head>
 <body>
 
@@ -1519,6 +1528,34 @@ try{
 applyLang();
 var startKey = detailFromHash();
 if (startKey) showDetail(startKey);
+</script>
+<div id="zoomctl"><button type="button" id="zin" aria-label="Acercar">+</button><button type="button" id="zout" aria-label="Alejar">\u2212</button></div>
+<script>
+(function(){
+  var tb = document.querySelector('.toolbar');
+  var s = document.querySelector('.search');
+  if (tb && s && tb.parentNode) tb.parentNode.insertBefore(s, tb);
+  var levels = [0.7, 0.85, 1, 1.15, 1.3, 1.5], zi = 2;
+  function applyZoom(){ try { document.body.style.zoom = levels[zi]; } catch(e){} }
+  var zin = document.getElementById('zin'), zout = document.getElementById('zout');
+  if (zin) zin.addEventListener('click', function(){ if (zi < levels.length - 1) { zi++; applyZoom(); } });
+  if (zout) zout.addEventListener('click', function(){ if (zi > 0) { zi--; applyZoom(); } });
+  function scrollFix(){
+    var q = document.getElementById('q');
+    var query = q ? q.value.trim() : '';
+    var botBtn = document.querySelector('#filters-group button[data-f="botellas"]');
+    var botellas = botBtn && botBtn.className.indexOf('active') > -1;
+    if (!query && !botellas) return;
+    var el = document.getElementById(botellas ? 'sealed-section' : 'grid');
+    if (!el) return;
+    var r = el.getBoundingClientRect();
+    window.scrollBy(0, r.top - 60);
+  }
+  var qEl2 = document.getElementById('q');
+  if (qEl2) qEl2.addEventListener('input', function(){ setTimeout(scrollFix, 30); });
+  var fg = document.getElementById('filters-group');
+  if (fg) fg.addEventListener('click', function(){ setTimeout(scrollFix, 30); });
+})();
 </script>
 </body>
 </html>
