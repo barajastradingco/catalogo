@@ -225,6 +225,10 @@
 #zoomctl{position:fixed;right:.7rem;bottom:6.4rem;z-index:55;display:flex;flex-direction:column;gap:.45rem}
 #zoomctl button{width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);background:rgba(14,12,9,.92);color:var(--gold);font-size:1.5rem;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.45)}
 #zoomctl button:active{background:var(--gold);color:#14100a}
+html.zs1{font-size:15px}
+html.zs2{font-size:14px}
+html.zs1 .grid{grid-template-columns:repeat(auto-fill,minmax(126px,1fr));gap:.6rem}
+html.zs2 .grid{grid-template-columns:repeat(auto-fill,minmax(102px,1fr));gap:.5rem}
 </style>
 </head>
 <body>
@@ -1535,8 +1539,15 @@ if (startKey) showDetail(startKey);
   var tb = document.querySelector('.toolbar');
   var s = document.querySelector('.search');
   if (tb && s && tb.parentNode) tb.parentNode.insertBefore(s, tb);
-  var levels = [0.7, 0.85, 1, 1.15, 1.3, 1.5], zi = 2;
-  function applyZoom(){ try { document.body.style.zoom = levels[zi]; } catch(e){} }
+  var levels = [0, 0, 1, 1.15, 1.3, 1.5], zi = 2;
+  function applyZoom(){
+    var h = document.documentElement;
+    h.classList.remove('zs1'); h.classList.remove('zs2');
+    try { document.body.style.zoom = ''; } catch(e){}
+    if (zi === 0) h.classList.add('zs2');
+    else if (zi === 1) h.classList.add('zs1');
+    else if (levels[zi] !== 1) { try { document.body.style.zoom = levels[zi]; } catch(e){} }
+  }
   var zin = document.getElementById('zin'), zout = document.getElementById('zout');
   if (zin) zin.addEventListener('click', function(){ if (zi < levels.length - 1) { zi++; applyZoom(); } });
   if (zout) zout.addEventListener('click', function(){ if (zi > 0) { zi--; applyZoom(); } });
