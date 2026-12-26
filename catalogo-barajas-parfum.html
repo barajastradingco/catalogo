@@ -156,6 +156,8 @@
   .cart-foot{border-top:1px solid var(--line-soft);padding:.8rem 1.1rem 1rem;display:flex;flex-direction:column;gap:.6rem}
   .cart-total{display:flex;justify-content:space-between;font-size:1.05rem;color:var(--muted)}
   .cart-total b{font-family:"Marcellus",serif;color:var(--gold-bright);font-size:1.3rem;font-weight:400}
+  .cart-total.disc{font-size:.95rem;color:#a8d98d}
+  .cart-total.disc b{color:#a8d98d;font-size:1.05rem}
   .cart-actions{display:flex;gap:.55rem;flex-wrap:wrap}
   .cart-actions .cart-btn{flex:1;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center}
   .cart-empty{text-align:center;color:var(--muted);padding:1.4rem 1rem;font-size:.98rem}
@@ -298,28 +300,9 @@ html.zs2 .grid{grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:.45r
 </section>
 
 <section class="packs">
-  <h2 id="t-packs-title">Paquetes de 3 decants</h2>
-  <p class="sub" id="t-packs-sub">Arma tu set con cualquier fragancia de la lista · Venta local y con envío</p>
-  <div class="pack-grid">
-    <div class="pack">
-      <h3>Base</h3>
-      <ul>
-        <li>3 × 10 ml — <b>$55</b></li>
-        <li>3 × 5 ml — <b>$37</b></li>
-        <li>3 × 3 ml — <b>$25</b></li>
-      </ul>
-    </div>
-    <div class="pack">
-      <h3>Premium</h3>
-      <ul>
-        <li>3 × 10 ml — <b>$85</b></li>
-        <li>3 × 5 ml — <b>$58</b></li>
-        <li>3 × 3 ml — <b>$40</b></li>
-        <li><span id="t-mix-label">Mezcla base + premium:</span> <b>+$10</b> <span id="t-mix-suffix">por cada premium</span></li>
-      </ul>
-    </div>
-  </div>
-  <p class="pack-note" id="t-pack-note">Las 25 fragancias con la etiqueta PREMIUM entran en el paquete Premium. Todas las demás son del paquete Base.</p>
+  <h2 id="t-packs-title">Promo: $5 de descuento</h2>
+  <p class="sub" id="t-packs-sub">En la compra de 3 decants o más · Cualquier tamaño, cualquier aroma</p>
+  <p class="pack-note" id="t-pack-note">Te descontamos $5 de tu total cuando tu pedido lleva 3 decants o m\u00e1s (de 3, 5 o 10 ml, los que quieras). El descuento se aplica una vez por pedido y se refleja en tu carrito y en tu pedido de WhatsApp.</p>
 </section>
 
 <section class="how">
@@ -348,6 +331,7 @@ html.zs2 .grid{grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:.45r
   <div class="cart-head"><h3 id="cart-title">Tu pedido</h3><button type="button" class="cart-close" id="cart-close-btn" aria-label="Cerrar / Close">✕</button></div>
   <div class="cart-items" id="cart-items"></div>
   <div class="cart-foot">
+    <div class="cart-total disc" id="cart-disc-row" style="display:none"><span id="cart-disc-label">Descuento promo (3+ decants)</span><b id="cart-disc-val">-$5</b></div>
     <div class="cart-total"><span id="cart-total-label">Total</span><b id="cart-total-panel">$0</b></div>
     <div class="cart-actions">
       <button type="button" class="cart-btn" id="cart-clear-btn2">Vaciar</button>
@@ -889,10 +873,10 @@ var STR = {
     orderBtn:"Pedir por WhatsApp",
     fragOne:"fragancia", fragMany:"fragancias",
     empty:"No se encontraron fragancias con esa búsqueda.",
-    packsTitle:"Paquetes de 3 decants",
-    packsSub:"Arma tu set con cualquier fragancia de la lista · Venta local y con envío",
-    mixLabel:"Mezcla base + premium:", mixSuffix:"por cada premium",
-    packNote:"Las 25 fragancias con la etiqueta PREMIUM entran en el paquete Premium. Todas las demás son del paquete Base.",
+    packsTitle:"Promo: $5 de descuento",
+    packsSub:"En la compra de 3 decants o más · Cualquier tamaño, cualquier aroma",
+    packNote:"Te descontamos $5 de tu total cuando tu pedido lleva 3 decants o más (de 3, 5 o 10 ml, los que quieras). El descuento se aplica una vez por pedido y se refleja en tu carrito y en tu pedido de WhatsApp.",
+    discLabel:"Descuento promo (3+ decants)",
     howTitle:"¿Cómo pedir?",
     howHtml:'Toca la <b>foto de una fragancia</b> para ver su ficha completa: familia, notas de salida, corazón y fondo, proyección, duración y mejor uso. Para pedir, toca <b>«+ Añadir»</b> en el tamaño que quieras (10 ml, 5 ml o 3 ml) y arma tu lista. Abajo aparece tu total — tócalo en <b>«Pedir por WhatsApp»</b> y se abre el chat con todo tu pedido ya escrito, o llama al <a href="tel:+12107938052">210-793-8052</a>. También nos encuentras en la pulga y en Facebook Marketplace.',
     footerOrig:"Decants 100% originales", footerPrices:"Precios en USD",
@@ -943,10 +927,10 @@ var STR = {
     orderBtn:"Order on WhatsApp",
     fragOne:"fragrance", fragMany:"fragrances",
     empty:"No fragrances found for that search.",
-    packsTitle:"3-Decant Bundles",
-    packsSub:"Build your set with any fragrance on the list · Local pickup & shipping available",
-    mixLabel:"Mix base + premium:", mixSuffix:"for each premium",
-    packNote:"The 25 fragrances labeled PREMIUM are part of the Premium bundle. All others are part of the Base bundle.",
+    packsTitle:"Promo: $5 off",
+    packsSub:"When you buy 3 or more decants · Any size, any scent",
+    packNote:"Get $5 off your total when your order has 3 or more decants (3, 5 or 10 ml, any mix). The discount applies once per order and shows in your cart and in your WhatsApp order.",
+    discLabel:"Promo discount (3+ decants)",
     howTitle:"How to order?",
     howHtml:'Tap a <b>fragrance photo</b> to see its full profile: family, top, heart and base notes, projection, longevity and best use. To order, tap <b>“+ Add”</b> on the size you want (10 ml, 5 ml or 3 ml) to build your list. Your total appears at the bottom — tap <b>“Order on WhatsApp”</b> and the chat opens with your full order already written, or call <a href="tel:+12107938052">210-793-8052</a>. You can also find us at the flea market and on Facebook Marketplace.',
     footerOrig:"100% original decants", footerPrices:"Prices in USD",
@@ -1329,9 +1313,11 @@ function priceFor(it, size){
   return p3For(it);
 }
 function cartTotals(){
-  var count = 0, total = 0;
-  for (var k in cart){ count += cart[k].qty; total += cart[k].qty * cart[k].price; }
-  return {count:count, total:total};
+  var count = 0, total = 0, decants = 0;
+  for (var k in cart){ count += cart[k].qty; total += cart[k].qty * cart[k].price; if (cart[k].decant) decants += cart[k].qty; }
+  var discount = decants >= 3 ? 5 : 0;
+  if (discount > total) discount = total;
+  return {count:count, subtotal:total, discount:discount, total:total - discount, decants:decants};
 }
 function cartWaLink(){
   var s = t();
@@ -1341,7 +1327,9 @@ function cartWaLink(){
     var e = cart[keys[i]];
     lines.push("• " + e.label + " — " + e.sizeLabel + " × " + e.qty + " = $" + (e.qty * e.price));
   }
-  lines.push(s.waCartTotal + ": $" + cartTotals().total);
+  var tot2 = cartTotals();
+  if (tot2.discount > 0) lines.push(s.discLabel + ": -$" + tot2.discount);
+  lines.push(s.waCartTotal + ": $" + tot2.total);
   return "https://wa.me/12107938052?text=" + encodeURIComponent(lines.join("\n"));
 }
 function renderCart(){
@@ -1353,6 +1341,8 @@ function renderCart(){
   document.getElementById('cart-total-bar').textContent = '$' + tot.total;
   document.getElementById('cart-count-bar').textContent = tot.count + ' ' + (tot.count === 1 ? s.cartItemsOne : s.cartItemsMany);
   document.getElementById('cart-total-panel').textContent = '$' + tot.total;
+  var drow = document.getElementById('cart-disc-row');
+  if (drow){ drow.style.display = tot.discount > 0 ? 'flex' : 'none'; if (tot.discount > 0){ document.getElementById('cart-disc-label').textContent = s.discLabel; document.getElementById('cart-disc-val').textContent = '-$' + tot.discount; } }
   document.getElementById('cart-title').textContent = s.cartTitle;
   document.getElementById('cart-total-label').textContent = s.cartTotal;
   document.getElementById('cart-view-btn').textContent = s.cartView;
@@ -1381,7 +1371,7 @@ function renderCart(){
 }
 function addToCart(key, entry){
   if (cart[key]) cart[key].qty++;
-  else cart[key] = {label:entry.label, sizeLabel:entry.sizeLabel, price:entry.price, qty:1};
+  else cart[key] = {label:entry.label, sizeLabel:entry.sizeLabel, price:entry.price, qty:1, decant:!!entry.decant};
   renderCart();
 }
 function flashAdded(btn){
@@ -1404,7 +1394,7 @@ document.addEventListener('click', function(ev){
       var size = parseInt(el.getAttribute('data-size'), 10);
       var it = DATA[idx];
       if (it){
-        addToCart('d' + idx + '-' + size, {label: it.b + ' ' + it.n, sizeLabel: size + ' ml', price: priceFor(it, size)});
+        addToCart('d' + idx + '-' + size, {label: it.b + ' ' + it.n, sizeLabel: size + ' ml', price: priceFor(it, size), decant:true});
         flashAdded(el);
       }
       return;
@@ -1416,7 +1406,7 @@ document.addEventListener('click', function(ev){
         var s = t();
         var dname = (lang === 'en' && sit.nEn) ? sit.nEn : sit.n;
         var ssize = (lang === 'en' ? sit.sze : sit.sz);
-        addToCart('s' + sidx, {label: sit.b + ' ' + dname, sizeLabel: s.fullBottle + ' · ' + ssize, price: sit.price});
+        addToCart('s' + sidx, {label: sit.b + ' ' + dname, sizeLabel: s.fullBottle + ' · ' + ssize, price: sit.price, decant:false});
         flashAdded(el);
       }
       return;
@@ -1470,8 +1460,6 @@ function applyLang(){
   }
   document.getElementById('t-packs-title').textContent = s.packsTitle;
   document.getElementById('t-packs-sub').textContent = s.packsSub;
-  document.getElementById('t-mix-label').textContent = s.mixLabel;
-  document.getElementById('t-mix-suffix').textContent = s.mixSuffix;
   document.getElementById('t-pack-note').textContent = s.packNote;
   document.getElementById('t-how-title').textContent = s.howTitle;
   document.getElementById('t-how-text').innerHTML = s.howHtml;
