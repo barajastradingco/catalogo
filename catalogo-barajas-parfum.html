@@ -875,7 +875,7 @@ var STR = {
     empty:"No se encontraron fragancias con esa búsqueda.",
     packsTitle:"Promo: $5 de descuento",
     packsSub:"En la compra de 3 decants o más · Cualquier tamaño, cualquier aroma",
-    packNote:"Te descontamos $5 de tu total cuando tu pedido lleva 3 decants o más (de 3, 5 o 10 ml, los que quieras). El descuento se aplica una vez por pedido y se refleja en tu carrito y en tu pedido de WhatsApp.",
+    packNote:"Te descontamos $5 de tu total cuando tu pedido lleva 3 decants o más (de 3, 5 o 10 ml, los que quieras). El descuento te lo aplicamos personalmente al pagar — no se refleja en el carrito.",
     discLabel:"Descuento promo (3+ decants)",
     howTitle:"¿Cómo pedir?",
     howHtml:'Toca la <b>foto de una fragancia</b> para ver su ficha completa: familia, notas de salida, corazón y fondo, proyección, duración y mejor uso. Para pedir, toca <b>«+ Añadir»</b> en el tamaño que quieras (10 ml, 5 ml o 3 ml) y arma tu lista. Abajo aparece tu total — tócalo en <b>«Pedir por WhatsApp»</b> y se abre el chat con todo tu pedido ya escrito, o llama al <a href="tel:+12107938052">210-793-8052</a>. También nos encuentras en la pulga y en Facebook Marketplace.',
@@ -929,7 +929,7 @@ var STR = {
     empty:"No fragrances found for that search.",
     packsTitle:"Promo: $5 off",
     packsSub:"When you buy 3 or more decants · Any size, any scent",
-    packNote:"Get $5 off your total when your order has 3 or more decants (3, 5 or 10 ml, any mix). The discount applies once per order and shows in your cart and in your WhatsApp order.",
+    packNote:"Get $5 off your total when your order has 3 or more decants (3, 5 or 10 ml, any mix). The discount is applied in person when you pay — it does not show in the cart.",
     discLabel:"Promo discount (3+ decants)",
     howTitle:"How to order?",
     howHtml:'Tap a <b>fragrance photo</b> to see its full profile: family, top, heart and base notes, projection, longevity and best use. To order, tap <b>“+ Add”</b> on the size you want (10 ml, 5 ml or 3 ml) to build your list. Your total appears at the bottom — tap <b>“Order on WhatsApp”</b> and the chat opens with your full order already written, or call <a href="tel:+12107938052">210-793-8052</a>. You can also find us at the flea market and on Facebook Marketplace.',
@@ -1315,7 +1315,7 @@ function priceFor(it, size){
 function cartTotals(){
   var count = 0, total = 0, decants = 0;
   for (var k in cart){ count += cart[k].qty; total += cart[k].qty * cart[k].price; if (cart[k].decant) decants += cart[k].qty; }
-  var discount = decants >= 3 ? 5 : 0;
+  var discount = 0;
   if (discount > total) discount = total;
   return {count:count, subtotal:total, discount:discount, total:total - discount, decants:decants};
 }
